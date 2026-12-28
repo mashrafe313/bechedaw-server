@@ -27,7 +27,7 @@ const LISTINGS = [
   ["Nike Air Max Sneakers — UK 9", "Fashion", 5200, "like-new", "Dhaka", "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80", true],
   ["Leather Jacket (Men, Size L)", "Fashion", 3400, "used", "Sylhet", "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=80", false],
   ["Samsung 253L Double Door Refrigerator", "Home Appliances", 32000, "used", "Dhaka", "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=900&q=80", false],
-  ["Walton 1.5 Ton Split AC — Inverter", "Home Appliances", 46000, "refurbished", "Cumilla", "https://images.unsplash.com/photo-1614633833026-0820552978b6?w=900&q=80", true],
+  ["Walton 1.5 Ton Split AC — Inverter", "Home Appliances", 46000, "refurbished", "Cumilla", "https://hvacseer.com/wp-content/uploads/2022/08/Newly-installed-air-conditioner-hanging-on-the-beige-wall-of-new-apartment.-1024x683.jpg", true],
   ["Adjustable Dumbbell Set 24kg Pair", "Sports & Fitness", 7800, "like-new", "Dhaka", "https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=900&q=80", false],
   ["Yamaha F310 Acoustic Guitar", "Musical Instruments", 11500, "used", "Dhaka", "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=900&q=80", false],
 ];
