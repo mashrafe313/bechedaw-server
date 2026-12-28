@@ -1,0 +1,17 @@
+{
+  "name": "bechedaw-server",
+  "version": "1.0.0",
+  "description": "Bechedaw.com API — Express, MongoDB, JWT RBAC, SSLCommerz payments and Gemini shopping assistant",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": { "start": "node src/index.js", "dev": "node --watch src/index.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.12.0"
+  }
+}
