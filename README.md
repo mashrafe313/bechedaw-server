@@ -3,9 +3,9 @@
 Express + MongoDB API for **Bechedaw.com**, a role-based community buy & sell
 marketplace for pre-owned goods. The client lives in its own repository.
 
-**Live API:** _add deployed server URL here_
-**Client repository:** _add client GitHub repo URL here_
-**Live site:** _add deployed client URL here_
+**Live API:** https://bechedaw-server-kbpx.onrender.com
+**Client repository:** https://github.com/mashrafe313/bechedaw-client
+**Live site:** https://bechedaw-client-professionals8.vercel.app
 
 ## Features
 
