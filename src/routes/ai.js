@@ -129,19 +129,32 @@ ${catalogue}
 
 User message: ${message}`;
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
-      }),
-    }
-  );
-  if (!res.ok) throw new Error(`Gemini request failed (${res.status})`);
+  const models = [
+    process.env.GEMINI_MODEL,
+    "gemini-flash-latest",
+    "gemini-2.0-flash",
+    "gemini-2.5-flash",
+    "gemini-1.5-flash",
+  ].filter(Boolean);
+  let res = null;
+  let lastStatus = 0;
+  for (const model of [...new Set(models)]) {
+    res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
+        }),
+      }
+    );
+    if (res.ok) break;
+    lastStatus = res.status;
+    console.error(`Gemini model ${model} failed (${res.status})`);
+  }
+  if (!res || !res.ok) throw new Error(`Gemini request failed (${lastStatus})`);
   const data = await res.json();
   return data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || null;
 }
