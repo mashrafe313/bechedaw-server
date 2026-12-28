@@ -160,7 +160,8 @@ router.post("/chat", async (req, res, next) => {
     try {
       reply = await geminiReply(message, listings);
       if (reply) source = "gemini";
-    } catch {
+    } catch (err) {
+      console.error('Gemini fallback:', err.message);
       reply = null; // graceful fallback below
     }
     if (!reply) reply = fallbackReply(message, listings, intent);
