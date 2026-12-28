@@ -78,6 +78,8 @@ router.post("/initiate", verifyToken, async (req, res, next) => {
       ship_add1: String(shippingAddress || req.user.address || "Dhaka"),
       ship_city: "Dhaka",
       ship_country: "Bangladesh",
+      ship_state: "Dhaka",
+      ship_postcode: "1000",
       value_a: String(order._id),
     });
 
